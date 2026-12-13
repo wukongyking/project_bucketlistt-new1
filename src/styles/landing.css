@@ -1,0 +1,153 @@
+/* PPT High-Contrast Editorial Theme */
+:root {
+  --ppt-cream: #FDF4DF;
+  --ppt-cream-soft: #FFF9EC;
+  --ppt-panel: rgba(255, 255, 255, 0.95);
+  --ppt-ink: #141414;
+  --ppt-red: #E32919;
+  --ppt-gold: #F4B41A;
+  --ppt-aqua: #7DD3E8;
+  --ppt-border: 2.5px solid #141414;
+  --ppt-shadow: 7px 7px 0px #141414;
+  --ppt-shadow-sm: 4px 4px 0px #141414;
+  --ppt-shadow-lg: 11px 11px 0px #141414;
+}
+
+.ppt-landing {
+  font-family: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--ppt-ink);
+  position: relative;
+  min-height: 100vh;
+}
+
+.ppt-landing h1,
+.ppt-landing h2,
+.ppt-landing h3,
+.ppt-landing h4,
+.ppt-display {
+  font-family: var(--font-space-grotesk), -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Topbar / Nav */
+.ppt-topbar {
+  background: rgba(253, 244, 223, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: var(--ppt-border);
+  box-shadow: 0 4px 0px rgba(20, 20, 20, 0.14);
+}
+
+/* Cream & Crisp White Editorial Surfaces */
+.ppt-card {
+  background: var(--ppt-cream-soft);
+  border: var(--ppt-border);
+  box-shadow: var(--ppt-shadow);
+  color: var(--ppt-ink);
+}
+
+.ppt-card-cream {
+  background: var(--ppt-cream);
+  border: var(--ppt-border);
+  box-shadow: var(--ppt-shadow);
+  color: var(--ppt-ink);
+}
+
+.ppt-panel {
+  background: var(--ppt-panel);
+  border: var(--ppt-border);
+  box-shadow: var(--ppt-shadow);
+  color: var(--ppt-ink);
+}
+
+.ppt-pill {
+  background: var(--ppt-cream-soft);
+  border: 2px solid var(--ppt-ink);
+  box-shadow: 3px 3px 0px var(--ppt-ink);
+  color: var(--ppt-ink);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease;
+}
+
+.ppt-pill:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px var(--ppt-ink);
+}
+
+.ppt-pill-active {
+  background: var(--ppt-red);
+  color: #ffffff;
+  border: 2px solid var(--ppt-ink);
+  box-shadow: 3px 3px 0px var(--ppt-ink);
+}
+
+.ppt-badge-gold {
+  background: var(--ppt-gold);
+  color: var(--ppt-ink);
+  border: 2px solid var(--ppt-ink);
+  box-shadow: 2px 2px 0px var(--ppt-ink);
+}
+
+.ppt-badge-red {
+  background: var(--ppt-red);
+  color: #ffffff;
+  border: 2px solid var(--ppt-ink);
+  box-shadow: 2px 2px 0px var(--ppt-ink);
+}
+
+/* InteractiveBox: Click-to-glow & expand + 3s up-and-down float */
+@keyframes ppt-float-up-down {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.ppt-interactive-box {
+  animation: ppt-float-up-down 3s ease-in-out infinite;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
+  will-change: transform, box-shadow;
+}
+
+.ppt-interactive-box:hover {
+  animation-play-state: paused;
+  transform: translateY(-2px);
+}
+
+.ppt-interactive-box.is-expanded {
+  animation: none;
+  transform: translateY(-7px) scale(1.028);
+  box-shadow: 11px 11px 0px #141414, 0 0 24px 4px rgba(125, 211, 232, 0.78);
+  border-color: #141414;
+  outline: 2px solid #7DD3E8;
+  outline-offset: 2px;
+  z-index: 20;
+}
+
+/* 3D Card Showcase */
+.ppt-showcase-stage {
+  perspective: 1400px;
+}
+
+.ppt-showcase-card {
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ppt-interactive-box,
+  .ppt-interactive-box.is-expanded,
+  .ppt-showcase-card,
+  .ppt-pill {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
